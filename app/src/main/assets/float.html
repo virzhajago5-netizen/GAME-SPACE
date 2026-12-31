@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="margin:0;padding:8px 10px;background:#000;color:#f3eaec;font:13px sans-serif">
+<div id="clock" style="font-size:24px;color:#ff3148"></div>
+<div id="play"></div>
+<script>
+const start = Date.now();
+function tick() {
+  const m = Math.floor((Date.now() - start) / 60000);
+  document.getElementById('clock').textContent = new Date().toLocaleTimeString('id-ID', {hour: '2-digit', minute: '2-digit'});
+  document.getElementById('play').textContent = 'Main ' + m + ' menit' + (m >= 60 ? ', istirahat dulu' : '');
+}
+tick(); setInterval(tick, 1000);
+</script>
